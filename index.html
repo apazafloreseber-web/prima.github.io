@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz Cumpleaños, Guina 🎉</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Baloo+2:wght@500;700;800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pink:#FF3D8A;
+    --coral:#FF6B4A;
+    --yellow:#FFC93D;
+    --turquoise:#2FDBC8;
+    --purple:#8B5CF6;
+    --blue:#3DA9FF;
+    --ink:#2B1B4D;
+    --paper:#FFF8EE;
+  }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; }
+  body{
+    font-family:'Poppins', sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(900px 600px at 12% -5%, rgba(255,201,61,0.35), transparent 60%),
+      radial-gradient(900px 700px at 90% 10%, rgba(47,219,200,0.35), transparent 60%),
+      radial-gradient(1000px 800px at 50% 100%, rgba(255,61,138,0.25), transparent 60%),
+      var(--paper);
+    overflow-x:hidden;
+    position:relative;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; }
+  }
+
+  .confetti{
+    position:fixed;
+    top:-8%;
+    z-index:2;
+    pointer-events:none;
+    animation:confettiFall linear infinite;
+    opacity:0.9;
+  }
+  @keyframes confettiFall{
+    to{ transform:translateY(115vh) translateX(var(--drift,0)) rotate(var(--spin,540deg)); }
+  }
+
+  .hero{
+    position:relative;
+    min-height:100svh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:8vh 6vw;
+    z-index:3;
+  }
+
+  .balloon{
+    position:absolute;
+    width:64px;
+    height:80px;
+    border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;
+    animation:float 6s ease-in-out infinite;
+    filter:drop-shadow(0 10px 14px rgba(0,0,0,0.12));
+  }
+  .balloon::after{
+    content:'';
+    position:absolute;
+    bottom:-46px;
+    left:50%;
+    width:1px;
+    height:46px;
+    background:rgba(43,27,77,0.35);
+  }
+  .balloon.b1{ top:8%; left:8%; background:var(--pink); animation-delay:0s; }
+  .balloon.b2{ top:14%; right:10%; background:var(--turquoise); animation-delay:1.1s; width:52px; height:66px;}
+  .balloon.b3{ top:60%; left:5%; background:var(--yellow); animation-delay:2s; width:46px; height:58px;}
+  .balloon.b4{ top:65%; right:7%; background:var(--purple); animation-delay:0.6s; }
+  .balloon.b5{ top:4%; left:44%; background:var(--coral); animation-delay:1.6s; width:40px; height:50px; }
+  @keyframes float{
+    0%,100%{ transform:translateY(0) rotate(-3deg); }
+    50%{ transform:translateY(-18px) rotate(3deg); }
+  }
+
+  .eyebrow{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    font-size:1rem;
+    color:var(--purple);
+    background:#fff;
+    padding:0.4em 1.1em;
+    border-radius:999px;
+    box-shadow:0 6px 0 rgba(139,92,246,0.25);
+    opacity:0;
+    animation:pop 0.7s cubic-bezier(.34,1.56,.64,1) forwards 0.2s;
+  }
+
+  .hero-name{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:800;
+    font-size:clamp(3.2rem, 13vw, 8.5rem);
+    line-height:0.95;
+    margin:0.4em 0 0.2em;
+    background:linear-gradient(90deg, var(--pink), var(--coral) 30%, var(--yellow) 55%, var(--turquoise) 78%, var(--purple));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    opacity:0;
+    animation:pop 0.8s cubic-bezier(.34,1.56,.64,1) forwards 0.45s;
+  }
+  @keyframes pop{
+    0%{ opacity:0; transform:translateY(18px) scale(0.9); }
+    100%{ opacity:1; transform:translateY(0) scale(1); }
+  }
+
+  .hero-sub{
+    font-size:clamp(1.05rem,2.2vw,1.35rem);
+    max-width:36ch;
+    color:var(--ink);
+    font-weight:500;
+    opacity:0;
+    animation:pop 0.8s cubic-bezier(.34,1.56,.64,1) forwards 0.75s;
+  }
+
+  .scroll-cue{
+    margin-top:3rem;
+    font-family:'Baloo 2', sans-serif;
+    font-weight:600;
+    font-size:0.95rem;
+    color:var(--pink);
+    opacity:0;
+    animation:pop 0.8s ease forwards 1.05s, bounce 1.6s ease-in-out infinite 1.9s;
+  }
+  @keyframes bounce{ 0%,100%{ transform:translateY(0);} 50%{ transform:translateY(8px);} }
+
+  .dedication{
+    position:relative;
+    z-index:3;
+    max-width:680px;
+    margin:0 auto;
+    padding:6vh 6vw 10vh;
+  }
+  .card{
+    background:#fff;
+    border-radius:32px;
+    padding:clamp(2rem,5vw,3.5rem);
+    text-align:center;
+    box-shadow:0 24px 60px rgba(139,92,246,0.18), 0 3px 0 var(--yellow);
+    position:relative;
+    overflow:hidden;
+  }
+  .card::before{
+    content:'';
+    position:absolute;
+    top:0; left:0; right:0;
+    height:10px;
+    background:linear-gradient(90deg, var(--pink), var(--yellow), var(--turquoise), var(--purple));
+  }
+  .ded-title{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:clamp(1.7rem,4vw,2.4rem);
+    color:var(--pink);
+    margin:0.4em 0 1em;
+  }
+  .ded-text{
+    font-size:clamp(1.02rem,2vw,1.18rem);
+    line-height:1.85;
+    color:var(--ink);
+    text-align:left;
+  }
+  .ded-text p{ margin:0 0 1.3em; }
+  .ded-text p:last-of-type{ margin-bottom:0; }
+  .ded-sign{
+    display:block;
+    margin-top:1.8em;
+    font-family:'Baloo 2', sans-serif;
+    font-weight:600;
+    font-size:1.25rem;
+    color:var(--turquoise);
+    text-align:right;
+  }
+
+  .reveal{ opacity:0; transform:translateY(24px) scale(0.98); transition:opacity 0.8s ease, transform 0.8s ease; }
+  .reveal.is-visible{ opacity:1; transform:translateY(0) scale(1); }
+
+  .wish{
+    position:relative;
+    z-index:3;
+    max-width:420px;
+    margin:0 auto;
+    padding:0 8vw 14vh;
+    text-align:center;
+  }
+  .wish-hint{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:600;
+    font-size:1rem;
+    color:var(--purple);
+    margin-top:1rem;
+    min-height:1.4em;
+  }
+  .cake-wrap{
+    cursor:pointer;
+    display:inline-block;
+    padding:1rem;
+    -webkit-tap-highlight-color:transparent;
+    transition:transform 0.15s ease;
+  }
+  .cake-wrap:hover{ transform:scale(1.05) rotate(-2deg); }
+  .cake-wrap svg{ display:block; width:170px; height:auto; }
+  .flame{ transform-origin:50% 100%; animation:flicker 1.4s ease-in-out infinite; }
+  @keyframes flicker{ 0%,100%{ transform:scaleY(1) rotate(0deg);} 50%{ transform:scaleY(1.1) rotate(-3deg);} }
+  .flame.out{ animation:none; opacity:0; transition:opacity 0.4s ease; }
+
+  .burst-piece{
+    position:fixed;
+    top:-5%;
+    pointer-events:none;
+    z-index:6;
+    animation:fall linear forwards;
+  }
+  @keyframes fall{
+    to{ transform:translateY(112vh) translateX(var(--drift,0)) rotate(var(--spin,540deg)); opacity:0; }
+  }
+
+  footer{
+    position:relative;
+    z-index:3;
+    text-align:center;
+    padding:3vh 6vw 6vh;
+    font-family:'Baloo 2', sans-serif;
+    font-weight:600;
+    font-size:0.85rem;
+    color:var(--purple);
+    opacity:0.75;
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="balloon b1" aria-hidden="true"></div>
+  <div class="balloon b2" aria-hidden="true"></div>
+  <div class="balloon b3" aria-hidden="true"></div>
+  <div class="balloon b4" aria-hidden="true"></div>
+  <div class="balloon b5" aria-hidden="true"></div>
+
+  <p class="eyebrow">🎈 Hoy se celebra a lo grande 🎈</p>
+  <h1 class="hero-name">¡Feliz<br>Cumpleaños<br>Guina!</h1>
+  <p class="hero-sub">¡prima GUINA hoy celebramos tu dia!</p>
+  <p class="scroll-cue">Sigue bajando ↓</p>
+</section>
+
+<section class="dedication">
+  <div class="card reveal">
+    <h2 class="ded-title">🎉 Una dedicatoria especial 🎉</h2>
+    <div class="ded-text">
+      <p>Prima querida, hay personas que están en la familia por sangre, y luego estás tú, que además de prima eres amiga, cómplice y una de esas personas con las que la vida es simplemente mejor.</p>
+      <p>¡Feliz cumpleaños, prima hermosa!Hoy es un día sumamente especial no solo porque sumas un año más de vida, sino porque es la excusa perfecta para detenernos a celebrar la gran mujer en la que te has convertido. Desde que tengo memoria, has sido mucho más que una prima mayor para mí; siempre te he visto como un modelo a seguir, una segunda hermana y una confidente con la que siempre puedo contar..</p>
+      <p>Que este nuevo año te traiga tantas razones para sonreír como las que tú le regalas a los demás. Que se cumplan tus sueños, que la vida te siga sorprendiendo con cosas hermosas, y que nunca falte una excusa para celebrar juntos en familia.</p>
+      <p>Feliz cumpleaños, Prima  Guina.un abrazo grande. 🥳</p>
+      <span class="ded-sign">— Con todo mi cariño</span>
+    </div>
+  </div>
+</section>
+
+<section class="wish">
+  <div class="cake-wrap" id="cakeWrap" role="button" tabindex="0" aria-label="Soplar la vela y pedir un deseo">
+    <svg viewBox="0 0 160 170" xmlns="http://www.w3.org/2000/svg">
+      <g id="flameGroup" class="flame">
+        <path d="M80,18 C90,32 92,44 80,52 C68,44 70,32 80,18Z" fill="#FFC93D"/>
+        <path d="M80,26 C86,35 87,42 80,47 C73,42 74,35 80,26Z" fill="#FF3D8A"/>
+      </g>
+      <rect x="76" y="50" width="8" height="24" fill="#8B5CF6"/>
+      <g>
+        <rect x="28" y="74" width="104" height="30" rx="6" fill="#2FDBC8"/>
+        <rect x="28" y="74" width="104" height="8" rx="4" fill="#fff" opacity="0.6"/>
+        <circle cx="45" cy="90" r="4" fill="#FFC93D"/>
+        <circle cx="65" cy="88" r="4" fill="#FF6B4A"/>
+        <circle cx="85" cy="91" r="4" fill="#FF3D8A"/>
+        <circle cx="105" cy="88" r="4" fill="#fff"/>
+        <circle cx="120" cy="91" r="4" fill="#FFC93D"/>
+        <rect x="18" y="104" width="124" height="42" rx="10" fill="#FF3D8A"/>
+        <rect x="18" y="104" width="124" height="10" rx="5" fill="#fff" opacity="0.5"/>
+      </g>
+    </svg>
+  </div>
+  <p class="wish-hint" id="wishHint">Toca la vela y pide un deseo 🌟</p>
+</section>
+
+<footer>Hecho con mucho cariño y color para Guina 🎂</footer>
+
+<script>
+  function spawnAmbientConfetti(){
+    const colors = ['#FF3D8A','#FFC93D','#2FDBC8','#8B5CF6','#FF6B4A'];
+    const c = document.createElement('div');
+    c.className = 'confetti';
+    const size = 6 + Math.random()*7;
+    c.style.left = Math.random()*100 + 'vw';
+    c.style.width = size + 'px';
+    c.style.height = size*0.7 + 'px';
+    c.style.background = colors[Math.floor(Math.random()*colors.length)];
+    c.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+    c.style.setProperty('--drift', (Math.random()*120-60) + 'px');
+    c.style.setProperty('--spin', (Math.random()*720) + 'deg');
+    c.style.animationDuration = (5 + Math.random()*4) + 's';
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(), 10000);
+  }
+  const confettiInterval = setInterval(spawnAmbientConfetti, 450);
+  for(let i=0;i<10;i++) setTimeout(spawnAmbientConfetti, i*120);
+
+  const els = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('is-visible'); io.unobserve(e.target); }
+    });
+  }, { threshold:0.2 });
+  els.forEach(el=>io.observe(el));
+
+  const cakeWrap = document.getElementById('cakeWrap');
+  const flame = document.getElementById('flameGroup');
+  const hint = document.getElementById('wishHint');
+  let blown = false;
+
+  function bigBurst(){
+    const colors = ['#FF3D8A','#FFC93D','#2FDBC8','#8B5CF6','#FF6B4A'];
+    for(let i=0;i<40;i++){
+      const p = document.createElement('div');
+      p.className = 'burst-piece';
+      const size = 6 + Math.random()*8;
+      p.style.left = (10 + Math.random()*80) + 'vw';
+      p.style.width = size + 'px';
+      p.style.height = size*0.7 + 'px';
+      p.style.background = colors[i % colors.length];
+      p.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+      p.style.setProperty('--drift', (Math.random()*160-80) + 'px');
+      p.style.setProperty('--spin', (Math.random()*720) + 'deg');
+      p.style.animationDuration = (2.4 + Math.random()*1.8) + 's';
+      document.body.appendChild(p);
+      setTimeout(()=>p.remove(), 4500);
+    }
+  }
+
+  function makeWish(){
+    if(blown) return;
+    blown = true;
+    flame.classList.add('out');
+    hint.textContent = '¡Deseo pedido! 🎉 Que se cumpla';
+    bigBurst();
+  }
+
+  cakeWrap.addEventListener('click', makeWish);
+  cakeWrap.addEventListener('keydown', (e)=>{
+    if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); makeWish(); }
+  });
+</script>
+
+</body>
+</html>
